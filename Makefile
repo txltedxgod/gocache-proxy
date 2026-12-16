@@ -12,7 +12,7 @@ lint:
 	go vet ./...
 
 clean:
-	@echo "Cleaning artifacts..."
+	go clean
 
 docker-build:
-	docker build -t app:latest .
+	docker build -t gocache-proxy:latest .
