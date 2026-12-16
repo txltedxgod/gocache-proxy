@@ -1,5 +1,7 @@
 # gocache-proxy
 
+[English](README.md) · [Українська](README.uk.md)
+
 [![Go CI](https://github.com/txltedxgod/gocache-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/gocache-proxy/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Go 1.22](https://img.shields.io/badge/go-1.22-00ADD8.svg?logo=go&logoColor=white)](https://golang.org/)
