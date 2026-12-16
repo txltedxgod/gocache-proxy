@@ -5,7 +5,7 @@ services:
     build: .
     ports:
       - "8080:8080"
-    command: ["-listen=:8080", "-upstream=http://mock-api:8000", "-ttl=30s"]
+    command: ["-listen=:8080", "-upstream=http://mock-api:5678", "-ttl=30s"]
     depends_on:
       - mock-api
 
