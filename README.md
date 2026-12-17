@@ -2,20 +2,44 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/gocache-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/gocache-proxy/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 An HTTP caching reverse proxy in **Go** that caches `2xx` `GET` and `HEAD` upstream responses in an in-memory LRU cache with TTL expiration and exposes Prometheus metrics.
+
+## Highlights
+
+- **Focused Go codebase** — structured around `CONTRIBUTING.md`.
+- **Automated verification** — includes local checks and GitHub Actions CI.
 
 ---
 
 ## Architecture
 
-- **LRU Cache (`pkg/cache`)**: Thread-safe in-memory LRU cache protected by `sync.RWMutex` with per-entry TTL expiration.
-- **Reverse Proxy (`pkg/proxy`)**: Keys cache entries by `r.Method + ":" + r.URL.RequestURI()`, serves `X-Cache: HIT` / `MISS` headers, and forwards non-cacheable methods directly to upstream.
-- **Observability (`pkg/metrics`)**: Exposes `/healthz` and `/metrics` (`gocache_proxy_cache_hits_total`, `gocache_proxy_cache_misses_total`, `gocache_proxy_upstream_latency_seconds`).
+```mermaid
+flowchart LR
+    IN[Client / Targets] --> CORE[Core Go Packages]
+    CORE --> OUT[Metrics / Output]
+```
 
-## Quick Start
+## Project layout
+
+```text
+CONTRIBUTING.md
+Dockerfile
+Makefile
+SECURITY.md
+cmd/ (proxy)
+docker-compose.yml
+go.mod
+go.sum
+pkg/ (cache, metrics, proxy)
+```
+
+## Quick start
 
 ```bash
-go run cmd/proxy/main.go -listen=:8080 -upstream=http://localhost:8000 -capacity=5000 -ttl=60s
+go build ./...
 ```
 
 ### Docker Compose
